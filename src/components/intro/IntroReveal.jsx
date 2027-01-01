@@ -4,13 +4,30 @@ const crackPath = 'M0 0 L92 48 L126 105 L196 138 L177 211 L282 255 L348 226 L326
 const pieceA = 'polygon(0 0,100% 0,100% 90%,91% 74%,88% 84%,79% 65%,81% 70%,70% 54%,68% 62%,59% 50%,62% 42%,55% 46%,43% 42%,45% 34%,33% 30%,35% 23%,28% 26%,18% 21%,20% 14%,13% 11%,9% 5%,0 0)'
 const pieceB = 'polygon(0 0,9% 5%,13% 11%,20% 14%,18% 21%,28% 26%,35% 23%,33% 30%,45% 34%,43% 42%,55% 46%,62% 42%,59% 50%,68% 62%,70% 54%,79% 65%,81% 70%,91% 74%,88% 84%,100% 90%,100% 100%,0 100%)'
 
+const SEEN_KEY = 'intro-seen'
+
+// Plays once per visit, and never for people who prefer reduced motion.
+function shouldPlay() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+  try {
+    return !sessionStorage.getItem(SEEN_KEY)
+  } catch {
+    return true
+  }
+}
+
 export default function IntroReveal() {
+  const [play] = useState(shouldPlay)
   const [active, setActive] = useState(true)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setActive(false), 2350)
+    if (!play) return
+    try { sessionStorage.setItem(SEEN_KEY, '1') } catch { /* storage blocked: the intro just plays again */ }
+    const timer = window.setTimeout(() => setActive(false), 1400)
     return () => window.clearTimeout(timer)
-  }, [])
+  }, [play])
+
+  if (!play) return null
 
   return (
     <div className={`intro ${active ? 'is-on' : 'is-off'}`} aria-hidden="true">

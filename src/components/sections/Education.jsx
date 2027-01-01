@@ -7,14 +7,16 @@ const education = [
   { period: '2019 — 2021', level: 'Secondary School Certificate', place: 'N.S. Amin Residential School', location: 'Ulipur, Kurigram' },
 ]
 
-export default function Education({ sectionRef }) {
+export default function Education() {
   return (
-    <section ref={sectionRef} className="section education" id="education">
-      <div className="section-head"><span>04 / EDUCATION</span><div /></div>
+    <section className="section" id="education">
+      <div className="section-head"><span>05 / Education</span><div /></div>
       <Reveal>
-        <div className="education-head">
+        <div className="section-intro">
           <h2>Learning with a <em>builder's mindset.</em></h2>
-          <p>My education gives me the fundamentals; projects turn those fundamentals into practical engineering experience.</p>
+          <div className="section-intro-side">
+            <p>My education gives me the fundamentals; projects turn those fundamentals into practical engineering experience.</p>
+          </div>
         </div>
       </Reveal>
       <div className="education-list">

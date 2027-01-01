@@ -3,48 +3,41 @@ import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
 import { projects } from '../../data/projects'
 
-export default function Projects({ sectionRef }) {
+export default function Projects({ navigate }) {
+  const open = (sectionId) => (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    navigate('/work', sectionId)
+  }
+
   return (
-    <section ref={sectionRef} className="section work" id="work">
-      <div className="section-head"><span>02 / SELECTED WORK</span><div /></div>
+    <section className="section" id="projects">
+      <div className="section-head"><span>02 / Selected work</span><div /></div>
 
       <Reveal>
-        <div className="work-top">
-          <div>
-            <p className="work-kicker">SELECTED BUILDS</p>
-            <h2>From idea to <em>working software.</em></h2>
+        <div className="section-intro">
+          <h2>From idea to <em>working software.</em></h2>
+          <div className="section-intro-side">
+            <p>A focused set of projects spanning full-stack web, mobile development and machine learning — built to solve practical problems and sharpen the craft.</p>
+            <a className="outline-btn" href="/work" onClick={open()}>Explore all work <Icon type="arrow" size={16} /></a>
           </div>
-          <div className="work-top-side"><p>A focused set of projects spanning full-stack web, mobile development and machine learning — built to solve practical problems and sharpen the craft.</p><a className="view-all-btn" href="/work" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/work'); window.dispatchEvent(new PopStateEvent('popstate')) }}>Explore all work <Icon type="arrow" size={16} /></a></div>
         </div>
       </Reveal>
 
-      <div className="project-grid">
+      <div className="card-grid">
         {projects.map((p, i) => (
-          <Reveal key={p.title} delay={i * 80} direction={i % 2 ? 'right' : 'left'}>
-            <article className="project-card">
-              <div className="project-card-top">
-                <span className="project-num">{p.num}</span>
-                <span className="project-tag">{p.tag}</span>
-              </div>
-
-              <div className="project-visual project-visual-large">
-                <div className="visual-inner">
-                  <img src={p.image} alt={`${p.title} project preview`} />
-                  <div className="visual-overlay">
-                    <Icon type="layers" size={28} />
-                    <span>PROJECT / {p.num}</span>
-                  </div>
-                </div>
-              </div>
-
+          <Reveal key={p.slug} delay={(i % 2) * 80} direction={i % 2 ? 'right' : 'left'}>
+            <article className="card project-card">
+              <div className="card-top"><span>0{i + 1}</span><span>{p.tag}</span></div>
+              <div className="card-image"><img src={p.image} alt={`${p.title} preview`} width="1200" height="700" loading="lazy" /></div>
               <div className="project-card-body">
                 <div>
                   <h3>{p.title}</h3>
                   <p>{p.desc}</p>
                 </div>
-                <button className="project-arrow" aria-label={`View ${p.title}`}>
+                <a className="project-arrow" href="/work" onClick={open(p.slug)} aria-label={`More about ${p.title}`}>
                   <Icon type="arrow" size={18} />
-                </button>
+                </a>
               </div>
             </article>
           </Reveal>

@@ -1,0 +1,468 @@
+/* Opening crack animation, played once per visit (see IntroReveal.jsx). */
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: transparent;
+    overflow: hidden;
+    pointer-events: none;
+    perspective: 1400px;
+    isolation: isolate
+}
+.intro.is-off {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .45s ease,visibility 0s linear .45s
+}
+.intro-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #050403;
+    animation: backdropReveal 0.75s 0.43s cubic-bezier(.2,.8,.2,1) forwards
+}
+.intro-ambient {
+    position: absolute;
+    inset: -20%;
+    z-index: 1;
+    background: radial-gradient(circle at 48% 48%,rgba(255,106,0,.13),transparent 26%),radial-gradient(circle at 28% 70%,rgba(255,182,46,.055),transparent 30%);
+    animation: ambient 1.26s ease-out forwards
+}
+.intro-piece {
+    position: absolute;
+    inset: -2px;
+    z-index: 5;
+    background: linear-gradient(145deg,#120d09 0%,#070504 52%,#0c0806 100%);
+    will-change: transform;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 18px 32px rgba(0,0,0,.45))
+}
+.intro-piece:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg,rgba(255,255,255,.035),transparent 28%,transparent 70%,rgba(255,106,0,.035));
+    pointer-events: none
+}
+.intro-piece-a {
+    clip-path: polygon(0 0,100% 0,100% 90%,91% 74%,88% 84%,79% 65%,81% 70%,70% 54%,68% 62%,59% 50%,62% 42%,55% 46%,43% 42%,45% 34%,33% 30%,35% 23%,28% 26%,18% 21%,20% 14%,13% 11%,9% 5%,0 0);
+    animation: tearA 0.69s 0.61s cubic-bezier(.12,.72,.08,1) forwards
+}
+.intro-piece-b {
+    clip-path: polygon(0 0,9% 5%,13% 11%,20% 14%,18% 21%,28% 26%,35% 23%,33% 30%,45% 34%,43% 42%,55% 46%,62% 42%,59% 50%,68% 62%,70% 54%,79% 65%,81% 70%,91% 74%,88% 84%,100% 90%,100% 100%,0 100%);
+    animation: tearB 0.69s 0.61s cubic-bezier(.12,.72,.08,1) forwards
+}
+.piece-edge {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+    opacity: 0
+}
+.piece-edge path {
+    fill: none;
+    stroke: #ff8b3d;
+    stroke-width: 4.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 5px rgba(255,106,0,.85)) drop-shadow(0 0 15px rgba(255,106,0,.45))
+}
+.edge-a {
+    clip-path: polygon(0 0,100% 0,100% 90%,91% 74%,88% 84%,79% 65%,81% 70%,70% 54%,68% 62%,59% 50%,62% 42%,55% 46%,43% 42%,45% 34%,33% 30%,35% 23%,28% 26%,18% 21%,20% 14%,13% 11%,9% 5%,0 0);
+    animation: edgeRevealA 0.69s 0.61s cubic-bezier(.12,.72,.08,1) forwards
+}
+.edge-b {
+    clip-path: polygon(0 0,9% 5%,13% 11%,20% 14%,18% 21%,28% 26%,35% 23%,33% 30%,45% 34%,43% 42%,55% 46%,62% 42%,59% 50%,68% 62%,70% 54%,79% 65%,81% 70%,91% 74%,88% 84%,100% 90%,100% 100%,0 100%);
+    animation: edgeRevealB 0.69s 0.61s cubic-bezier(.12,.72,.08,1) forwards
+}
+.intro-piece-a {
+    overflow: visible
+}
+.intro-piece-b {
+    overflow: visible
+}
+.intro-piece-a:before,.intro-piece-b:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none
+}
+.intro-piece-a:before {
+    background: linear-gradient(120deg,transparent 48%,rgba(255,255,255,.035) 49%,transparent 51%)
+}
+.intro-piece-b:before {
+    background: linear-gradient(300deg,transparent 48%,rgba(255,255,255,.025) 49%,transparent 51%)
+}
+.thunder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 8;
+    overflow: visible;
+    pointer-events: none
+}
+.thunder path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+.thunder-glow-wide {
+    stroke: #ff5b00;
+    stroke-width: 28;
+    opacity: .28;
+    filter: url(#boltGlow)
+}
+.thunder-glow {
+    stroke: #ff8b3d;
+    stroke-width: 11;
+    opacity: .72;
+    filter: url(#boltSoft)
+}
+.thunder-core {
+    stroke: #fffaf2;
+    stroke-width: 2.7;
+    stroke-dasharray: 1700;
+    stroke-dashoffset: 1700;
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 11px rgba(255,106,0,.95));
+    animation: drawBolt 0.38s 0.05s cubic-bezier(.22,.72,.18,1) forwards,boltFlicker 0.18s 0.41s ease-out,boltFade 0.12s 0.61s ease-out forwards
+}
+.thunder-branch {
+    stroke: #ffd8b5;
+    stroke-width: .95;
+    opacity: 0;
+    filter: drop-shadow(0 0 3px rgba(255,145,72,.55));
+    stroke-dasharray: 90 180;
+    stroke-dashoffset: 90;
+    animation: branchFlash 0.19s 0.35s ease-out forwards,branchTravel 0.2s 0.35s ease-out forwards
+}
+.thunder-branch.twig {
+    stroke: #ffcfaa;
+    stroke-width: .7;
+    opacity: 0;
+    filter: drop-shadow(0 0 2px rgba(255,130,55,.45));
+    stroke-dasharray: 50 120;
+    stroke-dashoffset: 50;
+    animation: branchFlash 0.14s 0.4s ease-out forwards,branchTravel 0.17s 0.4s ease-out forwards
+}
+.thunder-branch.small {
+    stroke: #f6c9a8;
+    stroke-width: .65;
+    opacity: 0;
+    filter: drop-shadow(0 0 2px rgba(255,120,45,.38));
+    stroke-dasharray: 65 130;
+    stroke-dashoffset: 65;
+    animation: branchFlash 0.13s 0.43s ease-out forwards,branchTravel 0.15s 0.43s ease-out forwards
+}
+.impact-flash {
+    position: absolute;
+    inset: -12%;
+    z-index: 9;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: screen;
+    background: radial-gradient(ellipse 18% 12% at 51% 49%,rgba(255,252,246,.78) 0%,rgba(255,232,205,.38) 24%,rgba(255,164,83,.13) 48%,transparent 76%),linear-gradient(116deg,transparent 38%,rgba(255,226,198,.08) 47%,rgba(255,242,225,.16) 50%,rgba(255,188,111,.08) 53%,transparent 62%);
+    filter: blur(18px);
+    animation: impact 0.07s 0.5s ease-out forwards
+}
+.fracture-sparks {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    animation: sparksMaster 0.37s 0.5s ease-out forwards
+}
+.spark {
+    position: absolute;
+    display: block;
+    width: 2px;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(to bottom,#fff7ea,#ff8a2b);
+    box-shadow: 0 0 6px rgba(255,130,45,.7);
+    transform-origin: 50% 100%;
+    opacity: 0
+}
+.spark:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 6px;
+    background: rgba(255,214,168,.55);
+    transform: translateY(-50%)
+}
+.s1 {
+    left: 18%;
+    top: 17%;
+    --tx: -32px;
+    --ty: -22px;
+    --r: -48deg;
+    animation: sparkFly 0.31s 0.52s ease-out forwards
+}
+.s2 {
+    left: 29%;
+    top: 27%;
+    --tx: 26px;
+    --ty: -38px;
+    --r: 38deg;
+    animation: sparkFly 0.28s 0.54s ease-out forwards
+}
+.s3 {
+    left: 39%;
+    top: 35%;
+    --tx: -18px;
+    --ty: 30px;
+    --r: 118deg;
+    animation: sparkFly 0.34s 0.53s ease-out forwards
+}
+.s4 {
+    left: 51%;
+    top: 45%;
+    --tx: 42px;
+    --ty: -18px;
+    --r: 64deg;
+    animation: sparkFly 0.3s 0.55s ease-out forwards
+}
+.s5 {
+    left: 61%;
+    top: 52%;
+    --tx: -30px;
+    --ty: -28px;
+    --r: -28deg;
+    animation: sparkFly 0.29s 0.52s ease-out forwards
+}
+.s6 {
+    left: 70%;
+    top: 61%;
+    --tx: 24px;
+    --ty: 36px;
+    --r: 128deg;
+    animation: sparkFly 0.35s 0.55s ease-out forwards
+}
+.s7 {
+    left: 78%;
+    top: 69%;
+    --tx: 40px;
+    --ty: -30px;
+    --r: 46deg;
+    animation: sparkFly 0.3s 0.53s ease-out forwards
+}
+.s8 {
+    left: 87%;
+    top: 77%;
+    --tx: -26px;
+    --ty: 22px;
+    --r: 102deg;
+    animation: sparkFly 0.33s 0.56s ease-out forwards
+}
+.s9 {
+    left: 11%;
+    top: 30%;
+    --tx: -22px;
+    --ty: 35px;
+    --r: 150deg;
+    animation: sparkFly 0.26s 0.57s ease-out forwards
+}
+.s10 {
+    left: 44%;
+    top: 19%;
+    --tx: 34px;
+    --ty: -24px;
+    --r: 35deg;
+    animation: sparkFly 0.3s 0.58s ease-out forwards
+}
+.s11 {
+    left: 67%;
+    top: 40%;
+    --tx: -34px;
+    --ty: -20px;
+    --r: -50deg;
+    animation: sparkFly 0.28s 0.56s ease-out forwards
+}
+.s12 {
+    left: 83%;
+    top: 55%;
+    --tx: 20px;
+    --ty: 28px;
+    --r: 120deg;
+    animation: sparkFly 0.31s 0.59s ease-out forwards
+}
+@keyframes sparksMaster {
+    0% {
+        opacity: 0
+    }
+    20% {
+        opacity: 1
+    }
+    100% {
+        opacity: 0
+    }
+}
+@keyframes sparkFly {
+    0% {
+        opacity: 0;
+        transform: translate3d(0,0,0) rotate(0) scale(.5)
+    }
+    18% {
+        opacity: .95
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--tx),var(--ty),0) rotate(var(--r)) scale(.2)
+    }
+}
+@keyframes backdropReveal {
+    0% {
+        opacity: 1
+    }
+    45% {
+        opacity: .92
+    }
+    100% {
+        opacity: 0
+    }
+}
+@keyframes drawBolt {
+    to {
+        stroke-dashoffset: 0
+    }
+}
+@keyframes boltFade {
+    to {
+        opacity: 0
+    }
+}
+@keyframes boltFlicker {
+    0%,100% {
+        opacity: 1
+    }
+    28% {
+        opacity: .18
+    }
+    46% {
+        opacity: 1
+    }
+    62% {
+        opacity: .34
+    }
+    78% {
+        opacity: 1
+    }
+}
+@keyframes branchFlash {
+    0% {
+        opacity: 0
+    }
+    18% {
+        opacity: .78
+    }
+    42% {
+        opacity: .42
+    }
+    100% {
+        opacity: 0
+    }
+}
+@keyframes branchTravel {
+    0% {
+        stroke-dashoffset: var(--dash,90);
+        opacity: 0
+    }
+    18% {
+        opacity: .78
+    }
+    100% {
+        stroke-dashoffset: -110;
+        opacity: 0
+    }
+}
+@keyframes impact {
+    0% {
+        opacity: 0;
+        transform: scale(.96)
+    }
+    18% {
+        opacity: .28;
+        transform: scale(1)
+    }
+    34% {
+        opacity: .58;
+        transform: scale(1.02)
+    }
+    52% {
+        opacity: .12;
+        transform: scale(1.045)
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.08)
+    }
+}
+@keyframes tearA {
+    0% {
+        transform: translate3d(0,0,0) rotate(0) scale(1);
+        filter: drop-shadow(0 18px 32px rgba(0,0,0,.45))
+    }
+    38% {
+        transform: translate3d(2vw,-1vh,80px) rotate(.8deg) scale(1.015);
+        filter: drop-shadow(20px 35px 45px rgba(0,0,0,.58))
+    }
+    100% {
+        transform: translate3d(108vw,-82vh,260px) rotate(7deg) scale(1.07);
+        filter: drop-shadow(45px 65px 65px rgba(0,0,0,.7))
+    }
+}
+@keyframes tearB {
+    0% {
+        transform: translate3d(0,0,0) rotate(0) scale(1);
+        filter: drop-shadow(0 18px 32px rgba(0,0,0,.45))
+    }
+    38% {
+        transform: translate3d(-2vw,1vh,80px) rotate(-.8deg) scale(1.015);
+        filter: drop-shadow(-20px -35px 45px rgba(0,0,0,.58))
+    }
+    100% {
+        transform: translate3d(-108vw,82vh,260px) rotate(-7deg) scale(1.07);
+        filter: drop-shadow(-45px -65px 65px rgba(0,0,0,.7))
+    }
+}
+@keyframes ambient {
+    from {
+        opacity: .15;
+        transform: scale(.9)
+    }
+    to {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+@keyframes edgeRevealA {
+    0%,35% {
+        opacity: 0
+    }
+    42% {
+        opacity: .9
+    }
+    100% {
+        opacity: .55
+    }
+}
+@keyframes edgeRevealB {
+    0%,35% {
+        opacity: 0
+    }
+    42% {
+        opacity: .9
+    }
+    100% {
+        opacity: .55
+    }
+}
