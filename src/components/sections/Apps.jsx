@@ -1,9 +1,10 @@
 import React from 'react'
-import Icon from '../ui/Icon'
+import Downloads from '../ui/Downloads'
+import PageLink from '../ui/PageLink'
 import Reveal from '../ui/Reveal'
 import { apps } from '../../data/apps'
 
-export default function Apps() {
+export default function Apps({ navigate }) {
   const hasAndroidFile = apps.some((app) => app.downloads.some((d) => /\.apk($|\?)/i.test(d.url)))
 
   return (
@@ -20,7 +21,7 @@ export default function Apps() {
       </Reveal>
 
       <div className="app-list">
-        {apps.map((app) => <Reveal key={app.name}><AppRow app={app} /></Reveal>)}
+        {apps.map((app) => <Reveal key={app.name}><AppRow app={app} navigate={navigate} /></Reveal>)}
       </div>
 
       {hasAndroidFile && (
@@ -30,7 +31,7 @@ export default function Apps() {
   )
 }
 
-function AppRow({ app }) {
+function AppRow({ app, navigate }) {
   const details = [
     app.version && `Version ${app.version}`,
     app.updated && `Updated ${app.updated}`,
@@ -47,17 +48,10 @@ function AppRow({ app }) {
         <h3>{app.name}</h3>
         <p>{app.desc}</p>
         {details.length > 0 && <p className="app-details">{details.join(' · ')}</p>}
+        {app.page && <PageLink className="text-btn" to={app.page} navigate={navigate}>About {app.name} <span>→</span></PageLink>}
       </div>
 
-      <div className="app-downloads">
-        {app.downloads.map((d) => (
-          <a key={d.url} className="primary" href={d.url} download>
-            <Icon type="download" />
-            <span>{d.platform}{d.size && <small>{d.size}</small>}</span>
-          </a>
-        ))}
-        {app.downloads.length === 0 && <span className="app-soon">Coming soon</span>}
-      </div>
+      <Downloads app={app} />
     </article>
   )
 }

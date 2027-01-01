@@ -9,11 +9,15 @@ import Skills from './components/sections/Skills'
 import Education from './components/sections/Education'
 import Contact from './components/sections/Contact'
 import WorkPage from './components/WorkPage'
+import GlintPage from './components/GlintPage'
+import GlintPrivacyPage from './components/GlintPrivacyPage'
 import NotFound from './components/NotFound'
 
 const TITLES = {
   '/': 'Musfiq Hasan — Full Stack, App & AI/ML Developer',
   '/work': 'Work — Musfiq Hasan',
+  '/glint': 'Glint — Notes, links and files between your PC and phone',
+  '/glint/privacy': 'Privacy policy — Glint',
 }
 
 const currentPath = () => window.location.pathname.replace(/\/+$/, '') || '/'
@@ -42,7 +46,8 @@ export default function App() {
 
   useEffect(() => {
     document.title = TITLES[path] || 'Page not found — Musfiq Hasan'
-    const section = pendingSection.current && document.getElementById(pendingSection.current)
+    const target = pendingSection.current || window.location.hash.slice(1)
+    const section = target && document.getElementById(target)
     pendingSection.current = null
     if (section) section.scrollIntoView({ behavior: 'instant' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
@@ -52,6 +57,8 @@ export default function App() {
     <Layout navigate={navigate}>
       {path === '/' && <HomePage navigate={navigate} />}
       {path === '/work' && <WorkPage />}
+      {path === '/glint' && <GlintPage navigate={navigate} />}
+      {path === '/glint/privacy' && <GlintPrivacyPage navigate={navigate} />}
       {!TITLES[path] && <NotFound navigate={navigate} />}
     </Layout>
   )
@@ -65,7 +72,7 @@ function HomePage({ navigate }) {
         <Hero navigate={navigate} />
         <About />
         <Projects navigate={navigate} />
-        <Apps />
+        <Apps navigate={navigate} />
         <Skills />
         <Education />
         <Contact />
