@@ -37,7 +37,7 @@ export default function GlintPrivacyPage({ navigate }) {
       </ul>
 
       <h2>This website</h2>
-      <p>This site is hosted by Vercel and loads its fonts from Google, so both receive your IP address and basic browser details when you visit. If you email me, I’ll use your message only to reply and help you.</p>
+      <p>This site is hosted by Vercel and loads its fonts from Google, so both receive your IP address and basic browser details when you visit. The Glint installer is downloaded from GitHub, which receives the same details. If you email me, I’ll use your message only to reply and help you.</p>
 
       <h2>Changes and contact</h2>
       <p>If this policy changes, I’ll update this page and the date at the top. For any questions, email <a href="mailto:mdmusfiq.hasan@gmail.com">mdmusfiq.hasan@gmail.com</a>.</p>
