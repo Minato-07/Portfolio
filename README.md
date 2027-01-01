@@ -35,5 +35,5 @@ The link always serves the newest release. The repository must be public for vis
 
 ## Deploying
 
-- The site handles its own routes, so configure the host to serve `index.html` for every path. Otherwise, refreshing `/work` shows the host's own 404 page.
+- The site is hosted on Vercel. It handles its own routes, so `vercel.json` serves `index.html` for every path outside `/assets/`. Another host would need the same rule, or refreshing `/work` would show a 404.
 - Link previews need the full site address. Vercel and Netlify provide it automatically; on other hosts, set `SITE_URL` when building.
