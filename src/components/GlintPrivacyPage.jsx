@@ -19,6 +19,9 @@ export default function GlintPrivacyPage({ navigate }) {
       <h2>Notifications</h2>
       <p>If you turn on phone notifications, they are delivered by your browser’s or phone’s notification service, such as Apple’s or Google’s. The preview text is encrypted, and you can turn previews off in Glint’s settings.</p>
 
+      <h2>Checking for updates</h2>
+      <p>About once a day, Glint on your PC reads the newest version number from this website. It sends nothing about you or your items, but this site’s host, Vercel, receives your IP address, as it does when you visit. Glint never installs anything by itself. You can turn this off with <strong>Check for updates</strong> in Glint’s menu.</p>
+
       <h2>What stays on your devices</h2>
       <p>Your PC keeps the pairing key in a file protected by your Windows account. Your phone keeps it in the browser’s storage for Glint. Anyone who can use your unlocked phone, or who has your pairing link, can read your items.</p>
       <p>On iPhone, you can choose to copy a widget script and a Share Sheet script into the Scriptable app. Both contain your pairing key, and Scriptable may store scripts in your iCloud Drive. They connect only to your own Glint server. If you turn on widget previews, anyone who can see the widget can read them.</p>

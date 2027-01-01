@@ -32,6 +32,8 @@ export const apps = [
     requires: 'Windows 11',
     page: '/glint',
     // Add the download once Glint's Cloudflare client is public. Until then, other people can't connect.
+    // The version is required then, like '1.2.3'. Installed copies of Glint use it to offer updates,
+    // so change it only after the new installer can be downloaded.
     downloads: [],
   },
   {
