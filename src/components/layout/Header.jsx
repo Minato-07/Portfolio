@@ -1,41 +1,29 @@
 import React from 'react'
 import Icon from '../ui/Icon'
+import { navigation } from '../../data/navigation'
 
-export default function Header({ scrolled, menu, setMenu, go, refs, setCursorHot, navigate }) {
-  const hot = () => setCursorHot(true)
-  const cool = () => setCursorHot(false)
-
-  const goHome = () => {
-    setMenu(false)
-    if (navigate) navigate('/')
-    else window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
+export default function Header({ scrolled, menu, setMenu, go }) {
   return (
     <header className={`${scrolled ? 'scrolled ' : ''}${menu ? 'menu-open' : ''}`}>
-      <button className="brand interactive" onMouseEnter={hot} onMouseLeave={cool} onClick={goHome} aria-label="Back to top">
+      <button className="brand" onClick={() => go()} aria-label="Musfiq Hasan, go to home page">
         <span className="brand-mark">MH</span>
-        <div className="brand-copy">
+        <span className="brand-copy">
           <strong>Musfiq Hasan</strong>
           <small>Full Stack · App · AI/ML</small>
-        </div>
+        </span>
       </button>
 
       <nav className="desktop-nav" aria-label="Primary navigation">
-        <button className="interactive" onMouseEnter={hot} onMouseLeave={cool} onClick={() => go(refs.about)}>About</button>
-        <button className="interactive" onMouseEnter={hot} onMouseLeave={cool} onClick={() => go(refs.projects)}>Work</button>
-        <button className="interactive" onMouseEnter={hot} onMouseLeave={cool} onClick={() => go(refs.skills)}>Skills</button>
-        <button className="interactive" onMouseEnter={hot} onMouseLeave={cool} onClick={() => go(refs.education)}>Education</button>
-        <button className="interactive" onMouseEnter={hot} onMouseLeave={cool} onClick={() => go(refs.contact)}>Contact</button>
+        {navigation.map(({ id, label }) => <button key={id} onClick={() => go(id)}>{label}</button>)}
       </nav>
 
       <div className="header-actions">
-        <button className="header-cta interactive" onMouseEnter={hot} onMouseLeave={cool} onClick={() => go(refs.contact)}>
+        <button className="header-cta" onClick={() => go('contact')}>
           Let's talk <Icon type="external" size={13} />
         </button>
-        <button className="menu interactive" onMouseEnter={hot} onMouseLeave={cool} onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu}>
+        <button className="menu" onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu}>
           <span className="menu-icon"><i /><i /></span>
-          <span className="menu-label">{menu ? 'Close' : 'Menu'}</span>
+          <span>{menu ? 'Close' : 'Menu'}</span>
         </button>
       </div>
     </header>

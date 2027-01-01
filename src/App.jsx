@@ -1,81 +1,75 @@
 import React, { useEffect, useRef, useState } from 'react'
 import IntroReveal from './components/intro/IntroReveal'
-import Header from './components/layout/Header'
-import MobileNav from './components/layout/MobileNav'
-import Footer from './components/layout/Footer'
+import Layout from './components/layout/Layout'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
 import Projects from './components/sections/Projects'
+import Apps from './components/sections/Apps'
 import Skills from './components/sections/Skills'
 import Education from './components/sections/Education'
-import Philosophy from './components/sections/Philosophy'
 import Contact from './components/sections/Contact'
-import { useCursor } from './hooks/useCursor'
-import Reveal from './components/ui/Reveal'
 import WorkPage from './components/WorkPage'
+import NotFound from './components/NotFound'
+
+const TITLES = {
+  '/': 'Musfiq Hasan — Full Stack, App & AI/ML Developer',
+  '/work': 'Work — Musfiq Hasan',
+}
+
+const currentPath = () => window.location.pathname.replace(/\/+$/, '') || '/'
 
 export default function App() {
-  const [path, setPath] = useState(() => window.location.pathname.replace(/\/+$/, '') || '/')
+  const [path, setPath] = useState(currentPath)
+  const pendingSection = useRef(null)
 
-  const navigate = (nextPath) => {
-    const target = nextPath === '/' ? '/' : `/${String(nextPath).replace(/^\/+|\/+$/g, '')}`
-    if (window.location.pathname !== target) {
-      window.history.pushState({}, '', target)
+  // Go to a page and, optionally, to an element id on that page.
+  const navigate = (target, sectionId = null) => {
+    if (target === path) {
+      if (sectionId) document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+      else window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
     }
+    pendingSection.current = sectionId
+    window.history.pushState({}, '', target)
     setPath(target)
   }
 
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname.replace(/\/+$/, '') || '/')
+    const onPop = () => setPath(currentPath())
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    document.title = TITLES[path] || 'Page not found — Musfiq Hasan'
+    const section = pendingSection.current && document.getElementById(pendingSection.current)
+    pendingSection.current = null
+    if (section) section.scrollIntoView({ behavior: 'instant' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
   }, [path])
 
-  return path === '/work' ? <WorkPage navigate={navigate} /> : <HomePage navigate={navigate} />
+  return (
+    <Layout navigate={navigate}>
+      {path === '/' && <HomePage navigate={navigate} />}
+      {path === '/work' && <WorkPage />}
+      {!TITLES[path] && <NotFound navigate={navigate} />}
+    </Layout>
+  )
 }
 
 function HomePage({ navigate }) {
-  const [menu, setMenu] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const aboutRef = useRef(null)
-  const projectsRef = useRef(null)
-  const skillsRef = useRef(null)
-  const educationRef = useRef(null)
-  const contactRef = useRef(null)
-  const { cursorRef, cursorHot, setCursorHot } = useCursor()
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const refs = { about: aboutRef, projects: projectsRef, skills: skillsRef, education: educationRef, contact: contactRef }
-  const go = (ref) => {
-    setMenu(false)
-    ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
   return (
-    <div className="site">
-      <div ref={cursorRef} className={`cursor ${cursorHot ? 'hot' : ''}`}><span /></div>
+    <>
       <IntroReveal />
-      <Header scrolled={scrolled} menu={menu} setMenu={setMenu} go={go} refs={refs} setCursorHot={setCursorHot} navigate={navigate} />
-      <MobileNav menu={menu} go={go} refs={refs} />
       <main>
-        <Hero go={go} projectsRef={projectsRef} contactRef={contactRef} setCursorHot={setCursorHot} />
-        <About sectionRef={aboutRef} />
-        <Projects sectionRef={projectsRef} />
-        <Skills sectionRef={skillsRef} />
-        <Reveal direction="up"><Philosophy /></Reveal>
-        <Education sectionRef={educationRef} />
-        <Contact sectionRef={contactRef} setCursorHot={setCursorHot} />
+        <Hero navigate={navigate} />
+        <About />
+        <Projects navigate={navigate} />
+        <Apps />
+        <Skills />
+        <Education />
+        <Contact />
       </main>
-      <Footer />
-    </div>
+    </>
   )
 }

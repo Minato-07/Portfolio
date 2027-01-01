@@ -1,32 +1,38 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
+// Moves the custom cursor and enlarges it over anything clickable.
 export function useCursor() {
   const cursorRef = useRef(null)
-  const frameRef = useRef(0)
-  const pointerRef = useRef({ x: -100, y: -100 })
-  const [hot, setHot] = useState(false)
 
   useEffect(() => {
-    const onMouseMove = (event) => {
-      pointerRef.current.x = event.clientX
-      pointerRef.current.y = event.clientY
-      if (frameRef.current) return
+    let frame = 0
+    let x = -100
+    let y = -100
 
-      frameRef.current = window.requestAnimationFrame(() => {
-        const { x, y } = pointerRef.current
+    const onMouseMove = (event) => {
+      x = event.clientX
+      y = event.clientY
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
         if (cursorRef.current) {
           cursorRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
         }
-        frameRef.current = 0
+        frame = 0
       })
     }
 
+    const onMouseOver = (event) => {
+      cursorRef.current?.classList.toggle('hot', Boolean(event.target.closest?.('a, button')))
+    }
+
     window.addEventListener('mousemove', onMouseMove, { passive: true })
+    window.addEventListener('mouseover', onMouseOver, { passive: true })
     return () => {
       window.removeEventListener('mousemove', onMouseMove)
-      if (frameRef.current) window.cancelAnimationFrame(frameRef.current)
+      window.removeEventListener('mouseover', onMouseOver)
+      window.cancelAnimationFrame(frame)
     }
   }, [])
 
-  return { cursorRef, cursorHot: hot, setCursorHot: setHot }
+  return cursorRef
 }
