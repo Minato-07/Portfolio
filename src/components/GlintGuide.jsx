@@ -57,7 +57,7 @@ const sections = [
       <><B>Phone to PC:</B> write a note or tap <B>Attach</B>, then tap <B>Send to laptop</B>.</>,
       <><B>Finished with an item?</B> Choose <B>Done</B> to delete it from both inboxes. Save any file you want to keep first.</>,
       <><B>Limits:</B> one file at a time, up to 16 MB each. Glint holds up to 100 items or 100 MB, and deletes anything left after 14 days.</>,
-      <><B>Change settings:</B> right-click Glint’s icon near the clock to choose the screen edge, monitor, message previews, reminders and whether Glint starts with Windows.</>,
+      <><B>Change settings:</B> right-click Glint’s icon near the clock to choose the screen edge, monitor, message previews, reminders, update checks and whether Glint starts with Windows.</>,
     ],
   },
   {
@@ -100,7 +100,7 @@ const sections = [
     id: 'update',
     title: 'Update, reset or remove Glint',
     points: [
-      <><B>Update the app:</B> download the newest installer from this page and run it. Your pairing stays.</>,
+      <><B>Update the app:</B> Glint tells you when a new version is available. Download the newest installer from this page and run it. Your pairing stays.</>,
       <><B>Update your server:</B> if <B>Update server</B> appears when you right-click Glint’s icon near the clock, choose it and approve it in Cloudflare. Then close and reopen Glint on your phone.</>,
       <><B>Lost a phone or shared your link by mistake?</B> Right-click Glint’s icon, choose <B>Phone pairing</B>, then <B>Reset pairing</B>. This deletes everything waiting in Glint and disconnects every phone. Pair again with the new QR code, and copy both Scriptable scripts again.</>,
       <><B>Remove Glint:</B> uninstall it in Windows Settings, then delete the Worker named “glint” in your Cloudflare dashboard. On your phone, delete the Glint icon and any Scriptable scripts.</>,
