@@ -213,6 +213,40 @@ span.app-icon { background: #24130a; color: var(--orange); font: 400 42px var(--
 .app-soon { padding: 13px 17px; border: 1px dashed var(--line); font: 12px var(--mono); color: var(--label); }
 .app-help { margin-top: 20px; max-width: 640px; color: var(--body); font-size: 14px; line-height: 1.7; }
 
+.app-copy .text-btn { display: inline-block; margin-top: 14px; }
+
+/* ---------- Glint ---------- */
+.glint-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); align-items: center; gap: 8vw; }
+.glint-hero .app-downloads { align-items: flex-start; margin-top: 34px; }
+.glint-shot { display: block; width: 100%; height: auto; }
+.glint-section { margin-top: 110px; }
+.glint-page h2 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.1; letter-spacing: -.045em; }
+.glint-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 0; padding: 0; list-style: none; }
+.glint-card { padding: 30px; }
+.glint-card span { display: block; margin-bottom: 22px; font: 14px var(--mono); color: var(--orange); }
+.glint-card h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+.glint-card p { margin-top: 12px; color: var(--body); font-size: 15px; line-height: 1.7; }
+.prose > * { max-width: 720px; }
+.prose > h1 { max-width: 900px; font-size: clamp(44px, 6vw, 88px); }
+.prose > p:not(.eyebrow, .lead), .prose li { margin-top: 18px; color: var(--body); font-size: 16px; line-height: 1.75; }
+.prose ul { padding-left: 20px; list-style: disc; }
+.prose strong { color: var(--text); font-weight: 600; }
+.prose p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+.prose p a:hover { color: #ffb27b; }
+.prose ol { margin: 0; padding-left: 24px; }
+.prose ol li::marker { font: 14px var(--mono); color: var(--orange); }
+.prose li a { color: var(--text); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+.glint-section > .text-btn { display: inline-block; margin-top: 30px; }
+#guide, .guide-part { scroll-margin-top: calc(var(--header-height) + 24px); }
+.guide-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.guide-nav a { padding: 11px 15px; border: 1px solid var(--line); font-size: 14px; color: var(--body); transition: .3s; }
+.guide-nav a:hover { border-color: var(--orange); color: var(--text); }
+.guide-part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 5vw; margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+.guide-part h3 { font-size: 25px; line-height: 1.2; letter-spacing: -.03em; }
+.guide-part .prose > :first-child, .guide-part .prose > :first-child > li:first-child { margin-top: 0; }
+.prose > p.guide-note { padding-left: 18px; border-left: 2px solid var(--orange-line); font-size: 15px; }
+main.prose h2 { margin-top: 64px; font-size: 28px; letter-spacing: -.03em; }
+
 /* ---------- Skills ---------- */
 .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .skill-card { padding: 30px; }
@@ -258,6 +292,9 @@ footer button:hover { color: var(--text); }
 @media (max-width: 900px) {
   .card-grid { grid-template-columns: minmax(0, 1fr); }
   .skill-grid { grid-template-columns: repeat(2, 1fr); }
+  .glint-hero, .glint-grid, .guide-part { grid-template-columns: minmax(0, 1fr); }
+  .glint-shot { max-width: 380px; }
+  .glint-section { margin-top: 80px; }
 }
 @media (max-width: 800px) {
   :root { --gutter: 7vw; }

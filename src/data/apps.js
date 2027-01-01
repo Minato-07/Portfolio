@@ -8,6 +8,7 @@
     version: '1.0.0',                  // optional
     updated: 'January 2027',           // optional
     requires: 'Android 7 or newer',    // optional
+    page: '/my-app',                   // optional, a page on this site (add it in App.jsx)
     downloads: [
       {
         platform: 'Android',           // text on the button
@@ -24,6 +25,15 @@
   An app with an empty downloads list shows "Coming soon".
 */
 export const apps = [
+  {
+    name: 'Glint',
+    desc: 'Send notes, links and files between your Windows PC and your phone. Encrypted, and kept in your own free Cloudflare account.',
+    icon: '/assets/glint-icon.png',
+    requires: 'Windows 11',
+    page: '/glint',
+    // Add the download once Glint's Cloudflare client is public. Until then, other people can't connect.
+    downloads: [],
+  },
   {
     name: 'RUETMart',
     desc: 'A marketplace for the RUET community, with student listings and real-time chat between buyers and sellers.',
