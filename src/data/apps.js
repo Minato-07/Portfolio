@@ -31,10 +31,17 @@ export const apps = [
     icon: '/assets/glint-icon.png',
     requires: 'Windows 11',
     page: '/glint',
-    // Add the download once Glint's Cloudflare client is public. Until then, other people can't connect.
-    // The version is required then, like '1.2.3'. Installed copies of Glint use it to offer updates,
-    // so change it only after the new installer can be downloaded.
-    downloads: [],
+    // Installed copies of Glint use this version to offer updates, so change it only
+    // after the new installer is on GitHub Releases.
+    version: '0.4.0',
+    updated: 'January 2027',
+    downloads: [
+      {
+        platform: 'Download for Windows',
+        size: '2.3 MB',
+        url: 'https://github.com/Minato-07/Glint/releases/latest/download/GlintSetup.exe',
+      },
+    ],
   },
   {
     name: 'RUETMart',

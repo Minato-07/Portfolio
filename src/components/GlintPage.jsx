@@ -27,7 +27,7 @@ export default function GlintPage({ navigate }) {
           <h1>Glint</h1>
           <p className="lead">Send notes, links and files between your Windows PC and your phone. Private, free, and kept in your own Cloudflare account.</p>
           <Downloads app={glint} />
-          <p className="app-help">{glint.requires}, an iPhone or Android phone, and a free Cloudflare account.</p>
+          <p className="app-help">Beta version {glint.version}. You’ll need {glint.requires}, an iPhone or Android phone, and a free Cloudflare account.</p>
         </div>
         <img className="glint-shot" src="/assets/glint-windows.png" width="570" height="1002" alt="Glint on Windows, with a box for sending to your phone and an inbox showing a file and a link" />
       </div>
@@ -57,7 +57,7 @@ export default function GlintPage({ navigate }) {
           <li><strong>Workers, admin:</strong> to create your private server. Cloudflare has no narrower permission for creating one, so this covers every Worker in the account. Glint only changes the one named “glint”.</li>
         </ul>
         <p>Glint uses this access during setup and when you choose to update your server. It gives the access back afterwards and doesn’t save your sign-in.</p>
-        <p>Glint is an independent app and isn’t made or endorsed by Cloudflare.</p>
+        <p>Glint is an independent app and isn’t made or endorsed by Cloudflare. Its source code is <a href="https://github.com/Minato-07/Glint" target="_blank" rel="noreferrer">public on GitHub</a>.</p>
       </section>
 
       <GlintGuide />
